@@ -15,3 +15,5 @@
 5. (선택) Wayback 링크 채우기: `python wayback.py` → 다시 `upload-pdfs.ps1 -CatalogOnly`.
 
 참고: catalog에 없는 PDF는 페이지 맨 아래 "Not yet catalogued"에 자동으로 나온다.
+
+번역 용어: 공정거래법 = MRFTA(‘Fair Trade Act’ 아님) · 과징금 = surcharge · 동의의결 = consent decision · 입법예고/행정예고 = Legislative/Administrative Pre-Announcement · 보도자료 날짜 = 보도시점. 발표자료의 장소는 표지나 SlideShare 설명에 있을 때만 적는다(온라인 표시는 필수 아님).
