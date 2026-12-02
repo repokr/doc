@@ -1,0 +1,17 @@
+# 새 PDF 추가 절차
+
+1. 파일 이름을 `NAMING.md` 기준으로 정한다(한 번 올린 이름은 영구 불변).
+2. PDF를 스테이징 폴더 `C:\Users\Sangyun Lee\Downloads\GitHubFiles` 에 넣는다.
+3. 저장소의 `catalog.json` 에 항목 하나를 추가한다(아래 키 전부, 값이 없으면 `""`·`[]`).
+   `file` · `category`(own/court/kftc-decision/press/law/report/other) · `date`(`YYYY-MM-DD`, 일을 모르면 `YYYY-MM`, 월도 모르면 `YYYY`, 모르면 `""`) ·
+   `citation`(기울임은 `*…*`, 끝 마침표 없음, 제목과 부제는 콜론으로 이음) ·
+   `citation_ko`(한국어 문서, 그리고 한국 판결·공정위 의결의 영문 번역본·요약본은 원 사건의 한국어 인용; 그 밖에는 `""`) ·
+   `title_orig`(원어 제목; 영문 번역본이라도 한국어 원제를 둘 수 있음) · `lang` · `official_url` ·
+   `wayback_url` · `slideshare_url` · `other_links` · `note` · `verified` ·
+   `duplicate_of`(같은 PDF가 다른 이름으로도 있을 때 주 항목의 file, 아니면 `""`)
+4. 업로드: PowerShell에서 `upload-pdfs.ps1` 실행 → 스크립트가 PDF를 복사한 뒤 `build.py`로 검사·빌드하고 커밋·push한다.
+   검사 오류가 나면(이때 PDF만 올라감) 메시지대로 catalog.json을 고친 뒤 `upload-pdfs.ps1 -CatalogOnly`로 다시 실행한다.
+   PDF 없이 catalog.json만 고쳤으면 `upload-pdfs.ps1 -CatalogOnly`.
+5. (선택) Wayback 링크 채우기: `python wayback.py` → 다시 `upload-pdfs.ps1 -CatalogOnly`.
+
+참고: catalog에 없는 PDF는 페이지 맨 아래 "Not yet catalogued"에 자동으로 나온다.
