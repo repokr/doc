@@ -9,7 +9,11 @@ protocol error) the script waits 60 seconds and retries once, then skips the
 entry. Availability responses of an unexpected shape, a snapshot URL that is
 not a web.archive.org address, or a non-2xx recorded status are skipped (logged).
 Each result is written by re-reading the catalog and setting only that entry's
-wayback_url (other edits made meanwhile are kept), via a unique temp file.
+wayback_url, via a unique temp file. This assumes a single run at a time: a
+lock file (wayback.lock, next to the catalog) makes a second concurrent run
+exit with code 1. Edits to other fields or entries made meanwhile (e.g. by
+hand in an editor) are merged in, but an edit saved during the instant of the
+re-read/replace itself can still be lost, so avoid editing while it runs.
 
   python wayback.py                 # update catalog.json
   python wayback.py --pdf           # also ask the Archive to save our own PDF URLs
@@ -171,7 +175,8 @@ def write_catalog(path, data):
 
 def merge_wayback(path, file_name, official_url, snap):
     """Re-read the catalog from disk and set wayback_url on the one matching
-    entry only, so concurrent edits to other fields/entries are preserved.
+    entry only, so edits made to other fields/entries since the run started
+    are merged in (single-run assumption; see the lock in main()).
     Raises Conflict if that entry changed meanwhile."""
     try:
         with open(path, "r", encoding="utf-8") as fh:
@@ -198,6 +203,43 @@ def main(argv=None):
     ap.add_argument("--pdf", action="store_true", help="also request saves of our own PDF URLs (log only)")
     args = ap.parse_args(argv)
 
+    lock = acquire_lock(args.catalog)
+    if lock is None:
+        return 1
+    try:
+        return run(args)
+    finally:
+        release_lock(lock)
+
+
+LOCK_NAME = "wayback.lock"
+
+
+def acquire_lock(catalog_path):
+    """Create wayback.lock next to the catalog exclusively and write our PID.
+    Returns the lock path, or None (after printing a message) if it exists."""
+    path = os.path.join(os.path.dirname(os.path.abspath(catalog_path)), LOCK_NAME)
+    try:
+        fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        print(f"{path} exists: another run is in progress (or a stale lock: delete {LOCK_NAME})",
+              file=sys.stderr)
+        return None
+    try:
+        os.write(fd, (str(os.getpid()) + "\n").encode("ascii"))
+    finally:
+        os.close(fd)
+    return path
+
+
+def release_lock(path):
+    try:
+        os.remove(path)
+    except OSError as ex:
+        print(f"WARNING: could not delete {path}: {ex}", file=sys.stderr)
+
+
+def run(args):
     with open(args.catalog, "r", encoding="utf-8") as fh:
         data = json.load(fh)
 

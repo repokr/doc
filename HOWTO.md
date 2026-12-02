@@ -12,6 +12,9 @@
 4. 업로드: PowerShell에서 `upload-pdfs.ps1` 실행 → 스크립트가 PDF를 복사한 뒤 `build.py`로 검사·빌드하고 커밋·push한다.
    검사 오류가 나면(이때 PDF만 올라감) 메시지대로 catalog.json을 고친 뒤 `upload-pdfs.ps1 -CatalogOnly`로 다시 실행한다.
    PDF 없이 catalog.json만 고쳤으면 `upload-pdfs.ps1 -CatalogOnly`.
+   안전장치: 이미 공개된 PDF(GitHub의 origin/main 기준)는 바꾸거나 지울 수 없다 — 같은 이름의 다른 내용은 거부되고, 저장소 폴더에서 공개 PDF가 수정·삭제돼 있으면 멈춘다.
+   이 스크립트가 만들지 않은 예전 미push 커밋이 있으면 멈춘다(직접 push하거나 `-AllowUnpushed`로 다시 실행).
+   스테이징 원본은 GitHub에 같은 내용이 올라간 것이 확인된 뒤에만 지워진다.
 5. (선택) Wayback 링크 채우기: `python wayback.py` → 다시 `upload-pdfs.ps1 -CatalogOnly`.
 
 참고: catalog에 없는 PDF는 페이지 맨 아래 "Not yet catalogued"에 자동으로 나온다.
