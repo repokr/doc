@@ -5,7 +5,7 @@
 3. 저장소의 `catalog.json` 에 항목 하나를 추가한다(아래 키 전부, 값이 없으면 `""`·`[]`).
    `file` · `category`(own/court/kftc-decision/press/law/report/other) · `date`(`YYYY-MM-DD`, 일을 모르면 `YYYY-MM`, 월도 모르면 `YYYY`, 모르면 `""`) ·
    `citation`(기울임은 `*…*`, 끝 마침표 없음, 제목과 부제는 콜론으로 이음) ·
-   `citation_ko`(한국어 문서, 그리고 한국 판결·공정위 의결의 영문 번역본·요약본은 원 사건의 한국어 인용; 그 밖에는 `""`) ·
+   `citation_ko`(한국어 문서, 그리고 한국 판결·공정위 의결의 영문 번역본·요약본은 원 사건의 한국어 인용; 그 밖에는 `""`) · `citation_ja`(선택; 일본어 문서의 일본어 인용, 없으면 키 생략) ·
    `title_orig`(원어 제목; 영문 번역본이라도 한국어 원제를 둘 수 있음) · `lang` · `official_url` ·
    `wayback_url` · `slideshare_url` · `other_links` · `note` · `verified` ·
    `duplicate_of`(같은 PDF가 다른 이름으로도 있을 때 주 항목의 file, 아니면 `""`)

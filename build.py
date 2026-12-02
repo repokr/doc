@@ -40,10 +40,10 @@ URL_KEYS = ["official_url", "wayback_url", "slideshare_url"]
 VERIFIED_VALUES = {"pdf", "pdf-image", "partial"}
 DATE_RE = re.compile(r"^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$")
 
-TITLE = "Competition law materials (Korea and beyond)"
+TITLE = "Competition law materials"
 TAGLINE = ("Documents hosted by Sangyun Lee for citation and reference. "
            "Links to files on this site are permanent. "
-           "Korean-language documents also carry a Korean citation.")
+           "Korean- and Japanese-language documents also carry a citation in the original language.")
 # view buttons: (hash suffix, label, categories or None for all)
 VIEWS = [
     ("all", "All", None),
@@ -218,13 +218,16 @@ def a(href, label):
 def render_entry(e, slug, dups=()):
     url = pdf_url(e["file"])
     ko = e["citation_ko"].strip()
-    search = " ".join([cite_plain(e["citation"]), ko, e["title_orig"], e["file"], e["note"]]
+    search = " ".join([cite_plain(e["citation"]), ko, e.get("citation_ja", ""), e["title_orig"], e["file"], e["note"]]
                       + [d["file"] for d in dups]).lower()
     out = [f'<li id="{html.escape(slug)}" data-s="{html.escape(search)}">']
     out.append(f'<div class="cite">{cite_html(e["citation"])}</div>')
     if ko:
         out.append(f'<div class="cite-ko" lang="ko">{html.escape(ko)}</div>')
-    if e["title_orig"] and not (ko and e["title_orig"] in ko):
+    ja = e.get("citation_ja", "").strip()
+    if ja:
+        out.append(f'<div class="cite-ko" lang="ja">{html.escape(ja)}</div>')
+    if e["title_orig"] and not ((ko and e["title_orig"] in ko) or (ja and e["title_orig"] in ja)):
         lg = text_lang(e["title_orig"], e["lang"])
         lattr = f' lang="{lg}"' if lg else ""
         out.append(f'<div class="orig"{lattr}>{html.escape(e["title_orig"])}</div>')

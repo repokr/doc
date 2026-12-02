@@ -70,7 +70,7 @@
     "title_orig": "",
     "lang": "en",
     "official_url": "https://isearch.ccourt.go.kr/view.do?docId=84503&idx=01",
-    "wayback_url": "",
+    "wayback_url": "https://web.archive.org/web/20261111175257/https://isearch.ccourt.go.kr/view.do?idx=01&docId=84503",
     "slideshare_url": "",
     "other_links": [
       {
@@ -1863,22 +1863,6 @@
     "duplicate_of": ""
   },
   {
-    "file": "ICR20251219_DeepL.pdf",
-    "category": "other",
-    "date": "2025-12-19",
-    "citation": "Korea University ICR Center, ‘The Implications of the Naver Shopping Ruling and Future Challenges’ (2025 ICR Center Seminar programme, 19 December 2025)",
-    "citation_ko": "",
-    "title_orig": "",
-    "lang": "en",
-    "official_url": "",
-    "wayback_url": "",
-    "slideshare_url": "",
-    "other_links": [],
-    "note": "Tentative translation (DeepL-generated) of the seminar programme; Grand Conference Room, Severance Building, Seoul",
-    "verified": "partial",
-    "duplicate_of": ""
-  },
-  {
     "file": "Jeong_2022.pdf",
     "category": "other",
     "date": "2022",
@@ -1886,7 +1870,7 @@
     "citation_ko": "정재훈, \"시장지배적 의료기기 사업자의 경쟁제한적 차별행위 - 지멘스 사건을 중심으로-\", 의료법학 제23권 제1호(2022), 81면",
     "title_orig": "시장지배적 의료기기 사업자의 경쟁제한적 차별행위 - 지멘스 사건을 중심으로-",
     "lang": "ko",
-    "official_url": "https://doi.org/10.29291/kslm.2022.23.1.081",
+    "official_url": "",
     "wayback_url": "",
     "slideshare_url": "",
     "other_links": [],
@@ -2137,7 +2121,8 @@
     "other_links": [],
     "note": "Japanese statute (Reiwa 6 Act No 58) with parallel Korean translation; translator not identified in the PDF; official link is the Japanese original on e-Gov",
     "verified": "pdf",
-    "duplicate_of": ""
+    "duplicate_of": "",
+    "citation_ja": "スマートフォンにおいて利用される特定ソフトウェアに係る競争の促進に関する法律（令和6年法律第58号）"
   },
   {
     "file": "NAVER_Shopping_Press_Conference_Transcript (Oct 6, 2020).pdf",
@@ -2217,7 +2202,8 @@
     "other_links": [],
     "note": "Speaker: Professor Emeritus, Waseda University; revised version of slides prepared for the JFTC Competition Policy Research Center ‘2030 Study Group’ (dated 28 November 2025)",
     "verified": "partial",
-    "duplicate_of": ""
+    "duplicate_of": "",
+    "citation_ja": "土田和博「独占禁止法上の単独行為規制のあり方について」（台湾/日本経済法会議報告資料、京都大学、2025年12月26日）"
   },
   {
     "file": "UTPsGuidelines2024.pdf",
@@ -2266,22 +2252,6 @@
     "note": "Speaker affiliation: Postdoctoral Researcher (JSPS), Kyoto University",
     "verified": "pdf",
     "duplicate_of": ""
-  },
-  {
-    "file": "생성형 인공지능(Generative AI)에 대한 경쟁법적 대응 동향(이상윤).pdf",
-    "category": "own",
-    "date": "2023-12-15",
-    "citation": "Sangyun Lee, ‘Trends in Competition Law Responses to Generative AI’ (Research project proposal, 2024 Korea Fair Trade Mediation Agency research projects, 15 December 2023)",
-    "citation_ko": "이상윤, \"생성형 인공지능(Generative AI)에 대한 경쟁법적 대응 동향\" (2024년 한국공정거래조정원 연구과제 제안서, 2023. 12. 15.)",
-    "title_orig": "생성형 인공지능(Generative AI)에 대한 경쟁법적 대응 동향",
-    "lang": "ko",
-    "official_url": "",
-    "wayback_url": "",
-    "slideshare_url": "",
-    "other_links": [],
-    "note": "",
-    "verified": "partial",
-    "duplicate_of": "GenAI_Proposal_20231215.pdf"
   },
   {
     "file": "AED-ASBP_Glasgow_20261127.pdf",
