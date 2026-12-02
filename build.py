@@ -310,7 +310,8 @@ JS = r"""
     if(h.indexOf('view-')===0){setView(h.slice(5),false);return;}
     if(h){var el=null;try{el=document.getElementById(decodeURIComponent(h));}catch(e){}
       var sec=el&&el.closest?el.closest('section.cat'):null;
-      if(sec&&!inView(sec.id)){setView('all',false);el.scrollIntoView();}}
+      if(el&&(sec||el.tagName==='LI')){var hid=(sec&&sec.hidden)||el.hidden||(sec&&!inView(sec.id));
+        if(hid){if(q.value){q.value='';}if(sec&&!inView(sec.id)){setView('all',false);}else{apply();}el.scrollIntoView();}}}
   }
   btns.forEach(function(b){b.addEventListener('click',function(){setView(b.getAttribute('data-view'),true);});});
   q.addEventListener('input',apply);

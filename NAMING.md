@@ -14,7 +14,7 @@ These rules apply to **new** files only. Existing files are not renamed.
 
 | Kind | Pattern | Examples |
 |---|---|---|
-| KFTC or other agency press release | `pressYYYYMMDD[_Topic].pdf` (lower-case `press`; English version `_EN`; a Topic is required when there are two or more on the same day) | `press20250813_OTAs_ASBP.pdf`, `press20260522_EN.pdf` |
+| KFTC or other agency press release | `pressYYYYMMDD[_Topic].pdf` (lower-case `press`; English version `_EN`; a Topic is required when there are two or more on the same day) | `press20250812_OTAs_ASBP.pdf`, `press20260522_EN.pdf` |
 | Press clarification | `clarificationYYYYMMDD[_Topic].pdf` | `clarification20200625.pdf` |
 | Press briefing transcript | `TranscriptYYYYMMDD[_Topic].pdf` | `Transcript20260212_Sugar.pdf` |
 | KFTC decision | `KFTC<decision no>[_Nick].pdf` | `KFTC2023-093.pdf`, `KFTC2006-042_MS.pdf` |
