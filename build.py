@@ -57,7 +57,7 @@ VIEWS = [
 FIXED_IDS = (CATEGORY_IDS + ["not-yet-catalogued", "views", "search", "q", "count"]
              + [f"view-{v}" for v, _, _ in VIEWS])
 ITEM_DIR = "item"   # one small HTML page per document; the folder is owned by this script
-AUTHOR = {"@type": "Person", "name": "Sangyun Lee", "url": "https://repokr.github.io/cv/",
+AUTHOR = {"@type": "Person", "name": "Sangyun Lee", "url": "https://sangyunlee.org/",
           "sameAs": ["https://orcid.org/0000-0002-6778-6541"]}
 CATEGORY_LABELS = dict(CATEGORIES)
 LANG_NAMES = {"ko": "Korean", "en": "English", "ja": "Japanese", "zh": "Chinese"}
@@ -549,7 +549,7 @@ def render_page(data, uncatalogued):
     parts.append(f"<h1>{html.escape(HEADING)}</h1>")
     parts.append(f"<p>{html.escape(TAGLINE)}</p>")
     parts.append(f"<p>{html.escape(CITE_NOTE)}</p>")
-    parts.append('<p>About the host: <a href="https://repokr.github.io/cv/" rel="author">Sangyun Lee — curriculum vitae</a>.</p>')
+    parts.append('<p>About the host: <a href="https://sangyunlee.org/" rel="author">Sangyun Lee — curriculum vitae</a>.</p>')
     parts.append("</header>")
     nav = [f'<a href="#{c}">{html.escape(t)}</a> ({len(by_cat[c])})' for c, t in CATEGORIES]
     if uncatalogued:
