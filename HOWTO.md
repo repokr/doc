@@ -9,6 +9,7 @@
    `title_orig`(원어 제목; 영문 번역본이라도 한국어 원제를 둘 수 있음) · `lang` · `official_url` ·
    `wayback_url` · `slideshare_url` · `other_links` · `note` · `verified` ·
    `duplicate_of`(같은 PDF가 다른 이름으로도 있을 때 주 항목의 file, 아니면 `""`)
+   `summary`(선택; 영어 1–2문장 설명. 문서별 페이지·`llms.txt`·검색용 설명에 쓰인다. 문서에 적힌 사실만, 평가 금지, 없으면 키 생략)
 4. 업로드: PowerShell에서 `upload-pdfs.ps1` 실행 → 스크립트가 PDF를 복사한 뒤 `build.py`로 검사·빌드하고 커밋·push한다.
    검사 오류가 나면(이때 PDF만 올라감) 메시지대로 catalog.json을 고친 뒤 `upload-pdfs.ps1 -CatalogOnly`로 다시 실행한다.
    PDF 없이 catalog.json만 고쳤으면 `upload-pdfs.ps1 -CatalogOnly`.
@@ -20,3 +21,10 @@
 참고: catalog에 없는 PDF는 페이지 맨 아래 "Not yet catalogued"에 자동으로 나온다.
 
 번역 용어: 공정거래법 = MRFTA(‘Fair Trade Act’ 아님) · 과징금 = surcharge · 동의의결 = consent decision · 입법예고/행정예고 = Legislative/Administrative Pre-Announcement · 보도자료 날짜 = 보도시점. 발표자료의 장소는 표지나 SlideShare 설명에 있을 때만 적는다(온라인 표시는 필수 아님).
+
+## 검색·AI 노출용 생성물 (2026-12-03)
+`build.py`가 `catalog.json`에서 함께 만든다 — 손으로 고치지 말 것.
+- `item/<이름>.html`: 문서 1건당 작은 페이지(인용·요약·링크·schema.org JSON-LD). `item/` 폴더는 build.py 소유(없어진 항목의 페이지는 자동 삭제).
+- `llms.txt`: AI용 목록(https://llmstxt.org 형식).
+- `index.html`의 JSON-LD(CollectionPage/ItemList)와 각 항목의 `Details` 링크, `sitemap.xml`의 item 주소.
+- 검색 등록: Google Search Console(소유 확인 파일 `google24f9f47cf9e423eb.html`), Bing Webmaster Tools(WORK_LOG 참조).

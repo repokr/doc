@@ -1,11 +1,12 @@
 #!/usr/bin/env python
-"""Build index.html and sitemap.xml from catalog.json (standard library only).
+"""Build index.html, item/<slug>.html, llms.txt and sitemap.xml from catalog.json
+(standard library only).
 
 Usage:
-  python build.py                      # check, then write index.html + sitemap.xml
+  python build.py                      # check, then write index.html, item pages, llms.txt, sitemap.xml
   python build.py --check              # check only, write nothing
   python build.py --catalog X --out Y  # use another catalog / output file
-                                       # (sitemap goes next to Y unless --sitemap is given)
+                                       # (sitemap, llms.txt and item/ go next to Y)
 Exit code 1 if the catalog fails validation.
 """
 import argparse
@@ -54,12 +55,24 @@ VIEWS = [
 # ids the page itself uses (elements and view fragments); entry slugs must not collide with them
 FIXED_IDS = (CATEGORY_IDS + ["not-yet-catalogued", "views", "search", "q", "count"]
              + [f"view-{v}" for v, _, _ in VIEWS])
+ITEM_DIR = "item"   # one small HTML page per document; the folder is owned by this script
+AUTHOR = {"@type": "Person", "name": "Sangyun Lee"}
+CATEGORY_LABELS = dict(CATEGORIES)
+LANG_NAMES = {"ko": "Korean", "en": "English", "ja": "Japanese", "zh": "Chinese"}
 CITE_NOTE = ("To cite a document, select and copy its citation; "
              "the PDF link next to it is the permanent address.")
 
 
 def pdf_url(name):
     return BASE_URL + urllib.parse.quote(name)
+
+
+def item_path(slug):
+    return f"{ITEM_DIR}/{slug}.html"
+
+
+def item_url(slug):
+    return BASE_URL + urllib.parse.quote(item_path(slug))
 
 
 def is_pdf(name):
@@ -155,6 +168,9 @@ def validate(data, root):
                         errors.append(f"{where}: other_links[{j}] needs string 'label' and 'url'")
                     elif not valid_url(link["url"]):
                         errors.append(f"{where}: other_links[{j}].url must start with https:// or http://")
+        for k in ("summary", "citation_ja"):  # optional keys
+            if k in e and not isinstance(e[k], str):
+                errors.append(f"{where}: '{k}' must be a string")
         v = e.get("verified")
         if isinstance(v, str) and v not in VERIFIED_VALUES:
             warnings.append(f"{where}: unusual 'verified' value '{v}'")
@@ -218,7 +234,8 @@ def a(href, label):
 def render_entry(e, slug, dups=()):
     url = pdf_url(e["file"])
     ko = e["citation_ko"].strip()
-    search = " ".join([cite_plain(e["citation"]), ko, e.get("citation_ja", ""), e["title_orig"], e["file"], e["note"]]
+    search = " ".join([cite_plain(e["citation"]), ko, e.get("citation_ja", ""), e["title_orig"], e["file"], e["note"],
+                       e.get("summary", "")]
                       + [d["file"] for d in dups]).lower()
     out = [f'<li id="{html.escape(slug)}" data-s="{html.escape(search)}">']
     out.append(f'<div class="cite">{cite_html(e["citation"])}</div>')
@@ -242,11 +259,161 @@ def render_entry(e, slug, dups=()):
         links.append(a(e["slideshare_url"], "SlideShare"))
     for link in e["other_links"]:
         links.append(a(link["url"], link["label"]))
+    links.append(a(urllib.parse.quote(item_path(slug)), "Details"))
     out.append('<div class="links">' + " · ".join(links) + "</div>")
     if e["note"]:
         out.append(f'<div class="note">{html.escape(e["note"])}</div>')
     out.append("</li>")
     return "".join(out)
+
+
+def json_ld(obj):
+    """A <script type="application/ld+json"> block (safe to embed in HTML)."""
+    body = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{body}</script>'
+
+
+def langs(e):
+    return [x.strip() for x in e["lang"].split("+") if x.strip()]
+
+
+def entry_ld(e, slug, dups=()):
+    """schema.org description of one document."""
+    d = {
+        "@type": "DigitalDocument",
+        "@id": item_url(slug),
+        "url": item_url(slug),
+        "name": cite_plain(e["citation"]),
+        "genre": CATEGORY_LABELS[e["category"]],
+        "encodingFormat": "application/pdf",
+        "encoding": {"@type": "MediaObject", "contentUrl": pdf_url(e["file"]),
+                     "encodingFormat": "application/pdf"},
+    }
+    if e["title_orig"]:
+        d["alternateName"] = e["title_orig"]
+    if e.get("summary"):
+        d["description"] = e["summary"]
+    if e["date"]:
+        d["datePublished"] = e["date"]
+    lg = langs(e)
+    if lg:
+        d["inLanguage"] = lg if len(lg) > 1 else lg[0]
+    if e["category"] == "own":
+        d["author"] = AUTHOR
+    same = [u for u in (e["official_url"], e["wayback_url"], e["slideshare_url"]) if u]
+    same += [pdf_url(x["file"]) for x in dups]
+    if same:
+        d["sameAs"] = same
+    return d
+
+
+def render_item(e, slug, dups=()):
+    """The small HTML page of one document (item/<slug>.html)."""
+    url = pdf_url(e["file"])
+    plain = cite_plain(e["citation"])
+    title = plain if len(plain) <= 120 else plain[:117].rstrip() + "\u2026"
+    summary = e.get("summary", "").strip()
+    desc = summary or (plain + ". PDF at a permanent address.")
+    ko = e["citation_ko"].strip()
+    ja = e.get("citation_ja", "").strip()
+    ld = dict(entry_ld(e, slug, dups))
+    ld = {"@context": "https://schema.org", **ld,
+          "isPartOf": {"@type": "CollectionPage", "@id": BASE_URL, "name": TITLE}}
+    p = ["<!doctype html>", '<html lang="en">', "<head>", '<meta charset="utf-8">',
+         '<meta name="viewport" content="width=device-width, initial-scale=1">',
+         f"<title>{html.escape(title)}</title>",
+         f'<meta name="description" content="{html.escape(desc)}">',
+         f'<link rel="canonical" href="{html.escape(item_url(slug))}">',
+         f'<link rel="alternate" type="application/pdf" href="{html.escape(url)}">',
+         '<meta property="og:type" content="article">',
+         f'<meta property="og:title" content="{html.escape(title)}">',
+         f'<meta property="og:description" content="{html.escape(desc)}">',
+         f'<meta property="og:url" content="{html.escape(item_url(slug))}">',
+         f'<meta name="citation_pdf_url" content="{html.escape(url)}">',
+         f"<style>{CSS.strip()}{ITEM_CSS.strip()}</style>", json_ld(ld), "</head>", "<body>", "<main>",
+         f'<nav><a href="../#{html.escape(slug)}">\u2190 {html.escape(TITLE)}</a></nav>',
+         "<article>",
+         f'<h1 class="cite">{cite_html(e["citation"])}</h1>']
+    if ko:
+        p.append(f'<p class="cite-ko" lang="ko">{html.escape(ko)}</p>')
+    if ja:
+        p.append(f'<p class="cite-ko" lang="ja">{html.escape(ja)}</p>')
+    if summary:
+        p.append(f'<p class="summary">{html.escape(summary)}</p>')
+    p.append(f'<p class="pdf"><a href="{html.escape(url)}">PDF</a> '
+             f'<span class="addr">{html.escape(url)}</span></p>')
+    rows = []
+    if e["title_orig"]:
+        lg = text_lang(e["title_orig"], e["lang"])
+        lattr = f' lang="{lg}"' if lg else ""
+        rows.append(("Original title", f'<span{lattr}>{html.escape(e["title_orig"])}</span>'))
+    if e["date"]:
+        rows.append(("Date", html.escape(e["date"])))
+    rows.append(("Type", html.escape(CATEGORY_LABELS[e["category"]])))
+    lg = langs(e)
+    if lg:
+        rows.append(("Language", html.escape(", ".join(LANG_NAMES.get(x, x) for x in lg))))
+    if e["official_url"]:
+        rows.append(("Official source", a(e["official_url"], e["official_url"])))
+    if e["wayback_url"]:
+        rows.append(("Wayback Machine", a(e["wayback_url"], e["wayback_url"])))
+    if e["slideshare_url"]:
+        rows.append(("SlideShare", a(e["slideshare_url"], e["slideshare_url"])))
+    for link in e["other_links"]:
+        rows.append((html.escape(link["label"]), a(link["url"], link["url"])))
+    for d in dups:
+        rows.append(("Same file, alternative address", a(pdf_url(d["file"]), pdf_url(d["file"]))))
+    if e["note"]:
+        rows.append(("Note", html.escape(e["note"])))
+    rows.append(("File", html.escape(e["file"])))
+    p.append("<dl>" + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows) + "</dl>")
+    p.append("</article>")
+    p.append(f'<footer>Part of <a href="../">{html.escape(TITLE)}</a>, hosted by Sangyun Lee. '
+             "The PDF address above is permanent.</footer>")
+    p += ["</main>", "</body>", "</html>"]
+    return "\n".join(p) + "\n"
+
+
+ITEM_CSS = """
+h1.cite{font-size:1.15rem;font-weight:normal;line-height:1.45}
+.summary{margin:1rem 0}
+.pdf a{font-weight:bold}
+.addr{color:#555;font-size:.9rem;overflow-wrap:anywhere}
+dl{margin:1.2rem 0;font-size:.95rem}
+dt{color:#555;margin-top:.5rem}
+dd{margin:0;overflow-wrap:anywhere}
+"""
+
+
+def render_llms(sections, uncatalogued):
+    """llms.txt (https://llmstxt.org): a plain-text map of the collection for language models."""
+    out = [f"# {TITLE}", "", f"> {TAGLINE}", "",
+           "Each entry gives the citation, the permanent PDF address and a page with details "
+           "(original-language citation, official source, archived copy). "
+           "Dates are publication or decision dates.", ""]
+    for label, entries in sections:
+        if not entries:
+            continue
+        out.append(f"## {label}")
+        out.append("")
+        for e, slug, _d in entries:
+            line = f"- [{cite_plain(e['citation'])}]({pdf_url(e['file'])})"
+            tail = []
+            if e.get("summary"):
+                tail.append(e["summary"].strip())
+            ko = e["citation_ko"].strip() or e.get("citation_ja", "").strip()
+            if ko:
+                tail.append(f"Original-language citation: {ko}")
+            tail.append(f"Details: {item_url(slug)}")
+            out.append(line + ": " + " ".join(tail))
+        out.append("")
+    if uncatalogued:
+        out.append("## Optional")
+        out.append("")
+        for n in uncatalogued:
+            out.append(f"- [{n}]({pdf_url(n)}): not yet catalogued")
+        out.append("")
+    return "\n".join(out)
 
 
 CSS = """
@@ -345,6 +512,18 @@ def render_page(data, uncatalogued):
 
     desc = TAGLINE
     used = set(FIXED_IDS)
+    sections = []  # (label, [(entry, slug, dups)]) in page order; reused for item pages and llms.txt
+    for c, t in CATEGORIES:
+        sections.append((t, [(e, make_slug(e["file"], used), dups.get(e["file"], ()))
+                             for e in by_cat[c]]))
+    page_ld = {
+        "@context": "https://schema.org", "@type": "CollectionPage", "@id": BASE_URL,
+        "url": BASE_URL, "name": TITLE, "description": TAGLINE, "inLanguage": "en",
+        "author": AUTHOR,
+        "mainEntity": {"@type": "ItemList", "numberOfItems": total, "itemListElement": [
+            {"@type": "ListItem", "position": n + 1, "item": entry_ld(e, slug, dd)}
+            for n, (e, slug, dd) in enumerate(x for _t, lst in sections for x in lst)]},
+    }
     parts = []
     parts.append("<!doctype html>")
     parts.append('<html lang="en">')
@@ -358,7 +537,9 @@ def render_page(data, uncatalogued):
     parts.append(f'<meta property="og:title" content="{html.escape(TITLE)}">')
     parts.append(f'<meta property="og:description" content="{html.escape(desc)}">')
     parts.append(f'<meta property="og:url" content="{BASE_URL}">')
+    parts.append('<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">')
     parts.append(f"<style>{CSS.strip()}</style>")
+    parts.append(json_ld(page_ld))
     parts.append("</head>")
     parts.append("<body>")
     parts.append("<main>")
@@ -379,14 +560,13 @@ def render_page(data, uncatalogued):
                  f'<label for="q">Search {total} documents</label> '
                  '<input id="q" type="search" placeholder="Search citations, original titles, file names, notes" autocomplete="off">'
                  '<div id="count" aria-live="polite"></div></div>')
-    for c, t in CATEGORIES:
-        items = by_cat[c]
+    for (c, t), (_t, items) in zip(CATEGORIES, sections):
         parts.append(f'<section class="cat" id="{c}">')
         parts.append(f'<h2>{html.escape(t)} <span class="n">({len(items)})</span></h2>')
         if items:
             parts.append("<ul>")
-            for e in items:
-                parts.append(render_entry(e, make_slug(e["file"], used), dups.get(e["file"], ())))
+            for e, slug, dd in items:
+                parts.append(render_entry(e, slug, dd))
             parts.append("</ul>")
         else:
             parts.append('<p class="none">No documents yet.</p>')
@@ -404,14 +584,16 @@ def render_page(data, uncatalogued):
     parts.append(f"<script>{JS.strip()}</script>")
     parts.append("</body>")
     parts.append("</html>")
-    return "\n".join(parts) + "\n"
+    return "\n".join(parts) + "\n", sections
 
 
-def render_sitemap(pdfs):
+def render_sitemap(pdfs, slugs=()):
     from xml.sax.saxutils import escape
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
              f"  <url><loc>{escape(BASE_URL)}</loc></url>"]
+    for s in slugs:
+        lines.append(f"  <url><loc>{escape(item_url(s))}</loc></url>")
     for n in pdfs:
         lines.append(f"  <url><loc>{escape(pdf_url(n))}</loc></url>")
     lines.append("</urlset>")
@@ -467,10 +649,27 @@ def main(argv=None):
 
     if args.check:
         return 0
-    sitemap = args.sitemap or os.path.join(os.path.dirname(os.path.abspath(args.out)), "sitemap.xml")
-    write_text(args.out, render_page(data, uncatalogued))
-    write_text(sitemap, render_sitemap(pdfs))
+    out_dir = os.path.dirname(os.path.abspath(args.out))
+    sitemap = args.sitemap or os.path.join(out_dir, "sitemap.xml")
+    page, sections = render_page(data, uncatalogued)
+    entries = [x for _t, lst in sections for x in lst]
+    write_text(args.out, page)
+    # item pages: write all, then drop pages of entries that no longer exist
+    item_dir = os.path.join(out_dir, ITEM_DIR)
+    os.makedirs(item_dir, exist_ok=True)
+    keep = set()
+    for e, slug, dd in entries:
+        name = slug + ".html"
+        keep.add(name)
+        write_text(os.path.join(item_dir, name), render_item(e, slug, dd))
+    for name in os.listdir(item_dir):
+        if name.endswith(".html") and name not in keep:
+            os.remove(os.path.join(item_dir, name))
+    write_text(os.path.join(out_dir, "llms.txt"), render_llms(sections, uncatalogued))
+    write_text(sitemap, render_sitemap(pdfs, [slug for _e, slug, _d in entries]))
     print(f"Wrote {args.out}")
+    print(f"Wrote {len(entries)} pages in {item_dir}")
+    print(f"Wrote {os.path.join(out_dir, 'llms.txt')}")
     print(f"Wrote {sitemap}")
     return 0
 
