@@ -41,7 +41,8 @@ URL_KEYS = ["official_url", "wayback_url", "slideshare_url"]
 VERIFIED_VALUES = {"pdf", "pdf-image", "partial"}
 DATE_RE = re.compile(r"^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$")
 
-TITLE = "Competition law materials"
+TITLE = "Materials — Sangyun Lee (competition law)"  # browser tab, search results, JSON-LD, llms.txt
+HEADING = "Materials"  # heading shown on the pages
 TAGLINE = ("Documents hosted by Sangyun Lee for citation and reference. "
            "Links to files on this site are permanent. "
            "Korean- and Japanese-language documents also carry a citation in the original language.")
@@ -332,7 +333,7 @@ def render_item(e, slug, dups=()):
          f'<meta property="og:url" content="{html.escape(item_url(slug))}">',
          f'<meta name="citation_pdf_url" content="{html.escape(url)}">',
          f"<style>{CSS.strip()}{ITEM_CSS.strip()}</style>", json_ld(ld), "</head>", "<body>", "<main>",
-         f'<nav><a href="../#{html.escape(slug)}">\u2190 {html.escape(TITLE)}</a></nav>',
+         f'<nav><a href="../#{html.escape(slug)}">\u2190 {html.escape(HEADING)}</a></nav>',
          "<article>",
          f'<h1 class="cite">{cite_html(e["citation"])}</h1>']
     if ko:
@@ -369,7 +370,7 @@ def render_item(e, slug, dups=()):
     rows.append(("File", html.escape(e["file"])))
     p.append("<dl>" + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows) + "</dl>")
     p.append("</article>")
-    p.append(f'<footer>Part of <a href="../">{html.escape(TITLE)}</a>, hosted by Sangyun Lee. '
+    p.append(f'<footer>Part of <a href="../">{html.escape(HEADING)}</a>, hosted by Sangyun Lee. '
              "The PDF address above is permanent.</footer>")
     p += ["</main>", "</body>", "</html>"]
     return "\n".join(p) + "\n"
@@ -545,7 +546,7 @@ def render_page(data, uncatalogued):
     parts.append("<body>")
     parts.append("<main>")
     parts.append("<header>")
-    parts.append(f"<h1>{html.escape(TITLE)}</h1>")
+    parts.append(f"<h1>{html.escape(HEADING)}</h1>")
     parts.append(f"<p>{html.escape(TAGLINE)}</p>")
     parts.append(f"<p>{html.escape(CITE_NOTE)}</p>")
     parts.append('<p>About the host: <a href="https://repokr.github.io/cv/" rel="author">Sangyun Lee — curriculum vitae</a>.</p>')
