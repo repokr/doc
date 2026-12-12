@@ -2946,5 +2946,27 @@
     "verified": "pdf",
     "duplicate_of": "",
     "summary": "Expert adviser's review report for the National Assembly National Policy Committee on three online platform intermediary transactions fairness bills, including the government bill (No 2107743), dated February 2021."
+  },
+  {
+    "file": "NA_SciICTCttee_ReviewReport_OPUPA_2021.pdf",
+    "category": "report",
+    "date": "2021-02",
+    "citation": "Science, ICT, Broadcasting and Communications Committee, National Assembly, ‘Review Report on the Online Platform User Protection Bill (Bill No 2106369)’ (February 2021) (in Korean)",
+    "citation_ko": "과학기술정보방송통신위원회 수석전문위원 조기열, 「온라인 플랫폼 이용자 보호에 관한 법률안 검토보고(전혜숙의원 대표발의 제2106369호)」 (2021. 2.)",
+    "title_orig": "온라인 플랫폼 이용자 보호에 관한 법률안 검토보고",
+    "lang": "ko",
+    "official_url": "https://likms.assembly.go.kr/filegate/servlet/FileGate?bookId=9161BAE8-63E3-EE06-4829-E49CFEE9C411&type=1",
+    "wayback_url": "",
+    "slideshare_url": "",
+    "other_links": [
+      {
+        "label": "Bill information page (likms)",
+        "url": "https://likms.assembly.go.kr/bill/bi/billDetailPage.do?billId=PRC_F2L0A1F1D2T7J1W6Y5I1A0V1R6U9T2"
+      }
+    ],
+    "note": "Official PDF from the National Assembly bill information system (the official link downloads the file rather than displaying it); cover reads '제384회국회(임시회) 제1차 과학기술정보방송통신위원회'; Annex 5 (붙임 5, printed pp 51–53) reproduces the Korea Communications Commission's opinion on the government's online platform intermediary transactions fairness bill",
+    "verified": "pdf",
+    "duplicate_of": "",
+    "summary": "Chief expert adviser's review report for the National Assembly Science, ICT, Broadcasting and Communications Committee on the Online Platform User Protection Bill (No 2106369), dated February 2021, with annexes including the Korea Communications Commission's opinion on the government's online platform fairness bill."
   }
 ]
