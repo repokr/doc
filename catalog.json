@@ -2968,5 +2968,27 @@
     "verified": "pdf",
     "duplicate_of": "",
     "summary": "Chief expert adviser's review report for the National Assembly Science, ICT, Broadcasting and Communications Committee on the Online Platform User Protection Bill (No 2106369), dated February 2021, with annexes including the Korea Communications Commission's opinion on the government's online platform fairness bill."
+  },
+  {
+    "file": "clarification20201105.pdf",
+    "category": "press",
+    "date": "2020-11-05",
+    "citation": "Korea Fair Trade Commission, ‘“Online Platform Act Imposes the World’s Toughest Regulation … Hampering the Growth of Start-ups” [Regarding the Yonhap News Report of 5 November]’ (Press explanation, 5 November 2020) (in Korean)",
+    "citation_ko": "공정거래위원회, \"“온라인플랫폼법, 세계 최고 수위 규제...스타트업 성장 막아” (연합뉴스, 11.5. 보도 관련)\", 보도설명자료(2020. 11. 5.)",
+    "title_orig": "“온라인플랫폼법, 세계 최고 수위 규제...스타트업 성장 막아” (연합뉴스, 11.5. 보도 관련)",
+    "lang": "ko",
+    "official_url": "https://www.ftc.go.kr/www/selectBbsNttView.do?key=12&bordCd=3&nttSn=41694",
+    "wayback_url": "",
+    "slideshare_url": "",
+    "other_links": [
+      {
+        "label": "Yonhap News article (5 November 2020)",
+        "url": "https://www.yna.co.kr/view/AKR20201105108400017"
+      }
+    ],
+    "note": "Issued as a press explanation (보도설명자료), distributed 5 November 2020 for immediate release; the official attachment is an HWP file, and this PDF was printed from the KFTC website's official document viewer rendering of that file",
+    "verified": "pdf",
+    "duplicate_of": "",
+    "summary": "KFTC press explanation responding to a Yonhap News report on start-up industry criticism that the proposed Act on Fairness in Online Platform Intermediary Transactions was more excessive than EU and Japanese regulation, stating that its prohibitions apply existing abuse-of-superior-bargaining-position rules to the platform sector."
   }
 ]
