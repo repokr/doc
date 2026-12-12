@@ -65,6 +65,9 @@ CITE_NOTE = ("To cite a document, select and copy its citation; "
              "the PDF link next to it is the permanent address.")
 
 
+# 익명 방문 집계(2026-12-12, C:/projects/site-stats)
+STATS_TAG = '<script defer src="https://site-stats.sangyunl.workers.dev/b.js"></script>'
+
 def pdf_url(name):
     return BASE_URL + urllib.parse.quote(name)
 
@@ -332,7 +335,7 @@ def render_item(e, slug, dups=()):
          f'<meta property="og:description" content="{html.escape(desc)}">',
          f'<meta property="og:url" content="{html.escape(item_url(slug))}">',
          f'<meta name="citation_pdf_url" content="{html.escape(url)}">',
-         f"<style>{CSS.strip()}{ITEM_CSS.strip()}</style>", json_ld(ld), "</head>", "<body>", "<main>",
+         f"<style>{CSS.strip()}{ITEM_CSS.strip()}</style>", json_ld(ld), STATS_TAG, "</head>", "<body>", "<main>",
          f'<nav><a href="../#{html.escape(slug)}">\u2190 {html.escape(HEADING)}</a></nav>',
          "<article>",
          f'<h1 class="cite">{cite_html(e["citation"])}</h1>']
@@ -542,6 +545,7 @@ def render_page(data, uncatalogued):
     parts.append('<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">')
     parts.append(f"<style>{CSS.strip()}</style>")
     parts.append(json_ld(page_ld))
+    parts.append(STATS_TAG)
     parts.append("</head>")
     parts.append("<body>")
     parts.append("<main>")
