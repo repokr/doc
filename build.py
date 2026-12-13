@@ -432,6 +432,7 @@ h2 .n{font-weight:normal;color:#555;font-size:1rem}
 p{margin:.4rem 0}
 a{color:#00e}
 a:visited{color:#551a8b}
+:focus-visible{outline:2px solid #00e;outline-offset:2px}
 nav{margin:1rem 0}
 #views{margin:1rem 0 .5rem;display:flex;flex-wrap:wrap;gap:.4rem}
 #views[hidden]{display:none}
