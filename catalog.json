@@ -861,7 +861,12 @@
     "official_url": "https://www.ftc.go.kr/www/selectBbsNttView.do?key=12&bordCd=3&nttSn=42733",
     "wayback_url": "",
     "slideshare_url": "",
-    "other_links": [],
+    "other_links": [
+      {
+        "label": "Guidelines only (16-page edition)",
+        "url": "https://repokr.github.io/doc/item/OnlinePlatformDominanceGuidelines2023.html"
+      }
+    ],
     "note": "Embargoed until 12:00 on 12 January 2023 (morning papers of 13 January 2023); includes attachments (full text of the guidelines)",
     "verified": "pdf",
     "duplicate_of": "",
@@ -2990,5 +2995,122 @@
     "verified": "pdf",
     "duplicate_of": "",
     "summary": "KFTC press explanation responding to a Yonhap News report on start-up industry criticism that the proposed Act on Fairness in Online Platform Intermediary Transactions was more excessive than EU and Japanese regulation, stating that its prohibitions apply existing abuse-of-superior-bargaining-position rules to the platform sector."
+  },
+  {
+    "file": "JFTC_MSCA_20261218_KR.pdf",
+    "category": "report",
+    "date": "2026-12-18",
+    "citation": "Japan Fair Trade Commission, *Smartphone Act Competition Monitoring Report 2026: Achievements and Challenges* (18 December 2026, unofficial Korean AI translation)",
+    "citation_ko": "일본 공정거래위원회, 『스마트폰법 경쟁 감시 보고서 2026 ― 성과와 과제』(2026. 12. 18., 비공식 AI 한국어 번역본)",
+    "title_orig": "スマホ法競争監視報告2026 ～成果と課題～",
+    "lang": "ko",
+    "official_url": "https://www.jftc.go.jp/houdou/pressrelease/2026/dec/261218_sumaho_kyousou.html",
+    "wayback_url": "",
+    "slideshare_url": "",
+    "other_links": [
+      {
+        "label": "Japanese original (JFTC)",
+        "url": "https://www.jftc.go.jp/sumahohou_report.pdf"
+      },
+      {
+        "label": "Korean translation (MSCA tracker)",
+        "url": "https://msca.pages.dev/reports/JFTC_MSCA_2026_KR.pdf"
+      },
+      {
+        "label": "Korean briefing",
+        "url": "https://sangyunlee.org/briefing/jp/20261221.html"
+      }
+    ],
+    "note": "Unofficial AI translation into Korean of the Japanese report (57 pages).",
+    "verified": "pdf",
+    "duplicate_of": "",
+    "summary": "The report reviews the first year of full implementation of Japan’s Smartphone Act, including alternative app stores, payment options and fees.",
+    "citation_ja": "公正取引委員会「スマホ法競争監視報告2026 ～成果と課題～」（2026年12月18日、韓国語版・非公式AI翻訳）"
+  },
+  {
+    "file": "press20201007_Naver_EN.pdf",
+    "category": "press",
+    "date": "2020-10-07",
+    "citation": "Korea Fair Trade Commission, ‘KFTC Imposes Corrective Measures on Naver for Favoring Its Own Real-Estate Search, Shopping, and Video Services over Competitors’ (Press release, 7 October 2020)",
+    "citation_ko": "",
+    "title_orig": "KFTC imposes corrective measures on Naver for favoring its own real-estate search, shopping, and video services over competitors",
+    "lang": "en",
+    "official_url": "",
+    "wayback_url": "",
+    "slideshare_url": "",
+    "other_links": [
+      {
+        "label": "Appendix A to Sangyun Lee’s NAVER Shopping paper",
+        "url": "https://sangyunlee.org/papers/naver-2023/appendix-a.pdf"
+      },
+      {
+        "label": "Paper (HTML)",
+        "url": "https://sangyunlee.org/papers/naver-2023/"
+      },
+      {
+        "label": "Related Korean release on shopping and video (6 October 2020)",
+        "url": "https://repokr.github.io/doc/item/press20201006.html"
+      }
+    ],
+    "note": "English release reproduced as Appendix A (2 pages).",
+    "verified": "pdf",
+    "duplicate_of": "",
+    "summary": "The KFTC describes its measures concerning Naver’s real-estate search, shopping and video services."
+  },
+  {
+    "file": "OnlinePlatformDominanceGuidelines2023.pdf",
+    "category": "law",
+    "date": "2023-01-12",
+    "citation": "Korea Fair Trade Commission, *Review Guidelines on Abuse of Market Dominance by Online Platform Operators* (KFTC Rule No 418, 12 January 2023)",
+    "citation_ko": "공정거래위원회, 「온라인 플랫폼 사업자의 시장지배적지위 남용행위에 대한 심사지침」(공정거래위원회예규 제418호, 2023. 1. 12. 제정·시행)",
+    "title_orig": "온라인 플랫폼 사업자의 시장지배적지위 남용행위에 대한 심사지침",
+    "lang": "ko",
+    "official_url": "",
+    "wayback_url": "",
+    "slideshare_url": "",
+    "other_links": [
+      {
+        "label": "Appendix B to Sangyun Lee’s NAVER Shopping paper",
+        "url": "https://sangyunlee.org/papers/naver-2023/appendix-b.pdf"
+      },
+      {
+        "label": "Paper (HTML)",
+        "url": "https://sangyunlee.org/papers/naver-2023/"
+      },
+      {
+        "label": "KFTC press release and attachments",
+        "url": "https://repokr.github.io/doc/item/press20230112.html"
+      }
+    ],
+    "note": "Original 2023 text from the Korean National Law Information Center, reproduced as Appendix B (16 pages).",
+    "verified": "pdf",
+    "duplicate_of": "",
+    "summary": "The guidelines explain how the KFTC defines markets, assesses dominance and evaluates conduct by online platform operators."
+  },
+  {
+    "file": "SeoulHC_2021Nu36129_Summary.pdf",
+    "category": "court",
+    "date": "2022-12-14",
+    "citation": "Seoul High Court Decision 2021Nu36129 Decided 14 December 2022 (NAVER Shopping, judgment summary)",
+    "citation_ko": "서울고등법원 2022. 12. 14. 선고 2021누36129 판결, 시정명령 및 과징금납부명령 취소(판결 요지)",
+    "title_orig": "2021누36129 시정명령 및 과징금납부명령 취소",
+    "lang": "ko",
+    "official_url": "",
+    "wayback_url": "",
+    "slideshare_url": "",
+    "other_links": [
+      {
+        "label": "Appendix C to Sangyun Lee’s NAVER Shopping paper",
+        "url": "https://sangyunlee.org/papers/naver-2023/appendix-c.pdf"
+      },
+      {
+        "label": "Paper (HTML)",
+        "url": "https://sangyunlee.org/papers/naver-2023/"
+      }
+    ],
+    "note": "One-page Korean judgment summary reproduced as Appendix C.",
+    "verified": "pdf",
+    "duplicate_of": "",
+    "summary": "The summary concerns Naver’s challenge to the KFTC’s corrective order and surcharge over the ranking of shopping search results."
   }
 ]
