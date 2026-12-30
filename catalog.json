@@ -3142,5 +3142,240 @@
     "verified": "pdf",
     "duplicate_of": "",
     "summary": "The KFTC examines competition and consumer issues in Korea’s downstream AI services market. It reports survey and choice experiment results on preinstalled AI services and default access, and discusses switching costs, self-preferencing, algorithmic collusion and advertising in AI recommendations."
+  },
+  {
+    "file": "JFTC_MobileOS_20230209_JP.pdf",
+    "category": "report",
+    "date": "2023-02-09",
+    "citation": "Japan Fair Trade Commission, *Market Study Report on Mobile OS and Mobile App Distribution* (Japanese original, February 2023)",
+    "citation_ko": "",
+    "citation_ja": "公正取引委員会『モバイルOS等に関する実態調査報告書』（2023年2月9日）",
+    "title_orig": "モバイルOS等に関する実態調査報告書",
+    "lang": "ja",
+    "official_url": "https://www.jftc.go.jp/houdou/pressrelease/2023/feb/230209mobileos.html",
+    "wayback_url": "",
+    "slideshare_url": "",
+    "other_links": [
+      {
+        "label": "English translation (JFTC)",
+        "url": "https://repokr.github.io/doc/JFTC_MobileOS_20230209_EN.pdf"
+      },
+      {
+        "label": "Source PDF (JFTC)",
+        "url": "https://www.jftc.go.jp/houdou/pressrelease/2023/feb/230209_hontai.pdf"
+      }
+    ],
+    "note": "Japanese original (157 PDF pages). Main report only. The JFTC provides the appendices separately on its website.",
+    "verified": "pdf",
+    "duplicate_of": "",
+    "summary": "The JFTC examines competition in mobile operating systems and app distribution in Japan, including the business models of Apple and Google, switching costs, access to smartphone features and the rules governing app stores."
+  },
+  {
+    "file": "JFTC_MobileOS_20230209_EN.pdf",
+    "category": "report",
+    "date": "2023-02-09",
+    "citation": "Japan Fair Trade Commission, *Market Study Report on Mobile OS and Mobile App Distribution* (English translation, February 2023)",
+    "citation_ko": "",
+    "title_orig": "モバイルOS等に関する実態調査報告書",
+    "lang": "en",
+    "official_url": "https://www.jftc.go.jp/en/pressreleases/yearly-2023/February/230209.html",
+    "wayback_url": "",
+    "slideshare_url": "",
+    "other_links": [
+      {
+        "label": "Japanese original",
+        "url": "https://repokr.github.io/doc/JFTC_MobileOS_20230209_JP.pdf"
+      },
+      {
+        "label": "Source PDF (JFTC)",
+        "url": "https://www.jftc.go.jp/file/230209EN_hontai2.pdf"
+      }
+    ],
+    "note": "English version published by the JFTC (151 PDF pages). Main report only. The JFTC provides the appendices separately on its website.",
+    "verified": "pdf",
+    "duplicate_of": "",
+    "summary": "The JFTC examines competition in mobile operating systems and app distribution in Japan, including the business models of Apple and Google, switching costs, access to smartphone features and the rules governing app stores."
+  },
+  {
+    "file": "JFTC_AI_20241002_EN.pdf",
+    "category": "report",
+    "date": "2024-10-02",
+    "citation": "Japan Fair Trade Commission, *Generative AI and Competition* (Discussion paper, tentative English translation, October 2024)",
+    "citation_ko": "",
+    "title_orig": "生成AIを巡る競争",
+    "lang": "en",
+    "official_url": "https://www.jftc.go.jp/en/pressreleases/yearly-2024/October/1002.html",
+    "wayback_url": "",
+    "slideshare_url": "",
+    "other_links": [
+      {
+        "label": "Source PDF (JFTC)",
+        "url": "https://www.jftc.go.jp/file/241002DiscussionPaperEN.pdf"
+      },
+      {
+        "label": "Japanese original (JFTC)",
+        "url": "https://www.jftc.go.jp/houdou/pressrelease/2024/oct/241002_generativeai.html"
+      }
+    ],
+    "note": "Tentative English translation published by the JFTC (23 PDF pages).",
+    "verified": "pdf",
+    "duplicate_of": "",
+    "summary": "The JFTC invites comments on competition in the infrastructure, model and application layers of generative AI. Its questions cover access to computing resources and data, self-preferencing, tying, parallel conduct and partnerships to acquire talent."
+  },
+  {
+    "file": "JFTC_AI_20250606_JP.pdf",
+    "category": "report",
+    "date": "2025-06-06",
+    "citation": "Japan Fair Trade Commission, *Report Regarding Generative AI ver. 1.0* (Japanese original, June 2025)",
+    "citation_ko": "",
+    "citation_ja": "公正取引委員会『生成AIに関する実態調査報告書 ver. 1.0』（2025年6月6日）",
+    "title_orig": "生成AIに関する実態調査報告書 ver. 1.0",
+    "lang": "ja",
+    "official_url": "https://www.jftc.go.jp/houdou/pressrelease/2025/jun/250606generativeai.html",
+    "wayback_url": "",
+    "slideshare_url": "",
+    "other_links": [
+      {
+        "label": "English translation (JFTC)",
+        "url": "https://repokr.github.io/doc/JFTC_AI_20250606_EN.pdf"
+      },
+      {
+        "label": "Source PDF (JFTC)",
+        "url": "https://www.jftc.go.jp/houdou/pressrelease/2025/jun/250606_generativeai02.pdf"
+      }
+    ],
+    "note": "Japanese original (49 PDF pages).",
+    "verified": "pdf",
+    "duplicate_of": "",
+    "summary": "Drawing on submissions and interviews following its 2024 discussion paper, the JFTC examines access to computing resources, data and specialised talent, competition among model developers, and integration of generative AI into existing services."
+  },
+  {
+    "file": "JFTC_AI_20250606_EN.pdf",
+    "category": "report",
+    "date": "2025-06-06",
+    "citation": "Japan Fair Trade Commission, *Report Regarding Generative AI ver. 1.0* (Tentative English translation, June 2025)",
+    "citation_ko": "",
+    "title_orig": "生成AIに関する実態調査報告書 ver. 1.0",
+    "lang": "en",
+    "official_url": "https://www.jftc.go.jp/en/pressreleases/yearly-2025/June/250606.html",
+    "wayback_url": "",
+    "slideshare_url": "",
+    "other_links": [
+      {
+        "label": "Japanese original",
+        "url": "https://repokr.github.io/doc/JFTC_AI_20250606_JP.pdf"
+      },
+      {
+        "label": "Source PDF (JFTC)",
+        "url": "https://www.jftc.go.jp/file/250606.pdf"
+      }
+    ],
+    "note": "Tentative English translation published by the JFTC (50 PDF pages).",
+    "verified": "pdf",
+    "duplicate_of": "",
+    "summary": "Drawing on submissions and interviews following its 2024 discussion paper, the JFTC examines access to computing resources, data and specialised talent, competition among model developers, and integration of generative AI into existing services."
+  },
+  {
+    "file": "JFTC_AI_20260416_JP.pdf",
+    "category": "report",
+    "date": "2026-04-16",
+    "citation": "Japan Fair Trade Commission, *Report Regarding Generative AI ver. 2.0* (Japanese original, April 2026)",
+    "citation_ko": "",
+    "citation_ja": "公正取引委員会『生成AIに関する実態調査報告書 ver. 2.0』（2026年4月16日）",
+    "title_orig": "生成AIに関する実態調査報告書 ver. 2.0",
+    "lang": "ja",
+    "official_url": "https://www.jftc.go.jp/houdou/pressrelease/2026/apr/260416_generativeai.html",
+    "wayback_url": "",
+    "slideshare_url": "",
+    "other_links": [
+      {
+        "label": "English translation (JFTC)",
+        "url": "https://repokr.github.io/doc/JFTC_AI_20260416_EN.pdf"
+      },
+      {
+        "label": "Korean translation (unofficial)",
+        "url": "https://repokr.github.io/doc/JFTC_AI_20260416_KR.pdf"
+      },
+      {
+        "label": "Source PDF (JFTC)",
+        "url": "https://www.jftc.go.jp/houdou/pressrelease/2026/apr/260416_generativeai02.pdf"
+      },
+      {
+        "label": "Korean briefing on the 2026 study",
+        "url": "https://sangyunlee.org/briefing/jp/20260512.html"
+      }
+    ],
+    "note": "Japanese original (45 PDF pages).",
+    "verified": "pdf",
+    "duplicate_of": "",
+    "summary": "The JFTC updates its 2025 market study with findings on chips and AI cloud services, access to data and talent, the Japanese-language capabilities of models, and the integration of AI agents into digital services."
+  },
+  {
+    "file": "JFTC_AI_20260416_EN.pdf",
+    "category": "report",
+    "date": "2026-04-16",
+    "citation": "Japan Fair Trade Commission, *Report Regarding Generative AI ver. 2.0* (Tentative English translation, April 2026)",
+    "citation_ko": "",
+    "title_orig": "生成AIに関する実態調査報告書 ver. 2.0",
+    "lang": "en",
+    "official_url": "https://www.jftc.go.jp/en/pressreleases/yearly-2026/April/260416.html",
+    "wayback_url": "",
+    "slideshare_url": "",
+    "other_links": [
+      {
+        "label": "Japanese original",
+        "url": "https://repokr.github.io/doc/JFTC_AI_20260416_JP.pdf"
+      },
+      {
+        "label": "Korean translation (unofficial)",
+        "url": "https://repokr.github.io/doc/JFTC_AI_20260416_KR.pdf"
+      },
+      {
+        "label": "Source PDF (JFTC)",
+        "url": "https://www.jftc.go.jp/file/260416_1.pdf"
+      },
+      {
+        "label": "Korean briefing on the 2026 study",
+        "url": "https://sangyunlee.org/briefing/jp/20260512.html"
+      }
+    ],
+    "note": "Tentative English translation published by the JFTC (47 PDF pages).",
+    "verified": "pdf",
+    "duplicate_of": "",
+    "summary": "The JFTC updates its 2025 market study with findings on chips and AI cloud services, access to data and talent, the Japanese-language capabilities of models, and the integration of AI agents into digital services."
+  },
+  {
+    "file": "JFTC_AI_20260416_KR.pdf",
+    "category": "report",
+    "date": "2026-04-16",
+    "citation": "Japan Fair Trade Commission, *Report Regarding Generative AI ver. 2.0* (Unofficial Korean translation, April 2026)",
+    "citation_ko": "일본 공정거래위원회, 『생성 AI에 관한 실태 조사 보고서 ver. 2.0』 (2026. 4., 비공식 한국어 번역본)",
+    "title_orig": "生成AIに関する実態調査報告書 ver. 2.0",
+    "lang": "ko",
+    "official_url": "https://www.jftc.go.jp/houdou/pressrelease/2026/apr/260416_generativeai.html",
+    "wayback_url": "",
+    "slideshare_url": "",
+    "other_links": [
+      {
+        "label": "Japanese original",
+        "url": "https://repokr.github.io/doc/JFTC_AI_20260416_JP.pdf"
+      },
+      {
+        "label": "English translation (JFTC)",
+        "url": "https://repokr.github.io/doc/JFTC_AI_20260416_EN.pdf"
+      },
+      {
+        "label": "Japanese source PDF (JFTC)",
+        "url": "https://www.jftc.go.jp/houdou/pressrelease/2026/apr/260416_generativeai02.pdf"
+      },
+      {
+        "label": "Korean briefing on the 2026 study",
+        "url": "https://sangyunlee.org/briefing/jp/20260512.html"
+      }
+    ],
+    "note": "Unofficial Korean translation of the Japanese original. This file is provided for reference (45 PDF pages).",
+    "verified": "pdf",
+    "duplicate_of": "",
+    "summary": "The JFTC updates its 2025 market study with findings on chips and AI cloud services, access to data and talent, the Japanese-language capabilities of models, and the integration of AI agents into digital services."
   }
 ]
