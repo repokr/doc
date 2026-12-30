@@ -3112,5 +3112,35 @@
     "verified": "pdf",
     "duplicate_of": "",
     "summary": "The summary concerns Naver’s challenge to the KFTC’s corrective order and surcharge over the ranking of shopping search results."
+  },
+  {
+    "file": "KFTC_AI_20261229.pdf",
+    "category": "report",
+    "date": "2026-12-29",
+    "citation": "Korea Fair Trade Commission, *AI Downstream Market and Competition* (Policy report, December 2026)",
+    "citation_ko": "공정거래위원회, 『AI 서비스 시장과 경쟁』 (정책보고서, 2026. 12.)",
+    "title_orig": "AI 서비스 시장과 경쟁",
+    "lang": "ko",
+    "official_url": "https://www.ftc.go.kr/www/selectBbsNttView.do?key=12&bordCd=3&nttSn=48410",
+    "wayback_url": "",
+    "slideshare_url": "",
+    "other_links": [
+      {
+        "label": "KDI Economic Information and Education Center (report and press release)",
+        "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=292211"
+      },
+      {
+        "label": "Korean briefing",
+        "url": "https://sangyunlee.org/briefing/daily/20261230.html"
+      },
+      {
+        "label": "Japanese briefing",
+        "url": "https://sangyunlee.org/briefing/ja/daily/20261230.html"
+      }
+    ],
+    "note": "Korean original (149 PDF pages), released on 29 December 2026. Source: Korea Fair Trade Commission. Korea Open Government License (KOGL) Type 2 requires attribution and permits non-commercial use only (PDF p. 2).",
+    "verified": "pdf",
+    "duplicate_of": "",
+    "summary": "The KFTC examines competition and consumer issues in Korea’s downstream AI services market. It reports survey and choice experiment results on preinstalled AI services and default access, and discusses switching costs, self-preferencing, algorithmic collusion and advertising in AI recommendations."
   }
 ]
