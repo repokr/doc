@@ -3197,6 +3197,33 @@
     "summary": "The JFTC examines competition in mobile operating systems and app distribution in Japan, including the business models of Apple and Google, switching costs, access to smartphone features and the rules governing app stores."
   },
   {
+    "file": "JFTC_AI_20241002_JP.pdf",
+    "category": "report",
+    "date": "2024-10-02",
+    "citation": "Japan Fair Trade Commission, *Generative AI and Competition* (Discussion paper, Japanese original, October 2024)",
+    "citation_ko": "",
+    "citation_ja": "公正取引委員会『生成AIを巡る競争』（ディスカッションペーパー、2024年10月2日）",
+    "title_orig": "生成AIを巡る競争",
+    "lang": "ja",
+    "official_url": "https://www.jftc.go.jp/houdou/pressrelease/2024/oct/241002_generativeai.html",
+    "wayback_url": "",
+    "slideshare_url": "",
+    "other_links": [
+      {
+        "label": "English translation (JFTC)",
+        "url": "https://repokr.github.io/doc/JFTC_AI_20241002_EN.pdf"
+      },
+      {
+        "label": "Source PDF (JFTC)",
+        "url": "https://www.jftc.go.jp/houdou/pressrelease/2024/oct/241002_generativeai_02.pdf"
+      }
+    ],
+    "note": "Japanese original (24 PDF pages).",
+    "verified": "pdf",
+    "duplicate_of": "",
+    "summary": "The JFTC invites comments on competition in the infrastructure, model and application layers of generative AI. Its questions cover access to computing resources and data, self-preferencing, tying, parallel conduct and partnerships to acquire talent."
+  },
+  {
     "file": "JFTC_AI_20241002_EN.pdf",
     "category": "report",
     "date": "2024-10-02",
@@ -3209,11 +3236,15 @@
     "slideshare_url": "",
     "other_links": [
       {
+        "label": "Japanese original",
+        "url": "https://repokr.github.io/doc/JFTC_AI_20241002_JP.pdf"
+      },
+      {
         "label": "Source PDF (JFTC)",
         "url": "https://www.jftc.go.jp/file/241002DiscussionPaperEN.pdf"
       },
       {
-        "label": "Japanese original (JFTC)",
+        "label": "Japanese publication page (JFTC)",
         "url": "https://www.jftc.go.jp/houdou/pressrelease/2024/oct/241002_generativeai.html"
       }
     ],
